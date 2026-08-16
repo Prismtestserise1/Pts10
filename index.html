@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRISM VAULT | CCE એડવાન્સ્ડ મોક ટેસ્ટ</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:"Shruti","Noto Sans Gujarati","Nirmala UI",Gujarati,Arial,sans-serif;
+ background:#eef7f5;
+ color:#173b3a
+}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+header{
+ background:linear-gradient(135deg,#123f3d,#17645e);
+ color:white;padding:18px;border-radius:22px;
+ box-shadow:0 8px 25px #123f3d33;
+ display:flex;align-items:center;gap:14px
+}
+.logo{
+ width:55px;height:55px;border-radius:15px;
+ background:#f4c542;color:#123f3d;
+ display:grid;place-items:center;
+ font-size:22px;font-weight:1000
+}
+.brand b{font-size:23px;color:#f4c542}
+.brand small{display:block;margin-top:3px}
+.badge{
+ margin-left:auto;background:#f4c542;color:#123f3d;
+ padding:8px 13px;border-radius:30px;font-weight:900
+}
+.card{
+ background:#fff;border:1px solid #d6e6e2;
+ border-radius:22px;padding:22px;margin-top:18px;
+ box-shadow:0 7px 25px #123f3d12
+}
+.hero{text-align:center;padding:15px}
+.hero h1{margin:0;font-size:28px}
+.hero h2{
+ display:inline-block;background:#123f3d;color:#f4c542;
+ padding:8px 16px;border-radius:25px;font-size:16px
+}
+.hero p{font-weight:700;color:#63716f}
+input{
+ width:100%;max-width:450px;padding:14px;
+ border:2px solid #b9d2cd;border-radius:13px;
+ font-size:17px;text-align:center;
+ font-family:"Shruti","Noto Sans Gujarati",sans-serif
+}
+.btn{
+ width:100%;border:0;border-radius:14px;
+ padding:14px;font-size:17px;font-weight:900;
+ cursor:pointer;background:#f4c542;color:#123f3d;
+ font-family:"Shruti","Noto Sans Gujarati",sans-serif
+}
+.info{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:18px 0
+}
+.info div{
+ background:#f1f8f6;border-radius:15px;
+ padding:14px;text-align:center
+}
+.info b{display:block;font-size:21px}
+.hidden{display:none!important}
+.tabs{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:7px;margin:15px 0
+}
+.tab{
+ padding:10px 5px;border:0;border-radius:12px;
+ background:#d9eae6;color:#123f3d;font-weight:900;
+ cursor:pointer;font-family:"Shruti","Noto Sans Gujarati",sans-serif
+}
+.tab.active{background:#123f3d;color:#f4c542}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:10px 0
+}
+.timer{
+ background:#123f3d;color:#f4c542;
+ padding:8px 14px;border-radius:30px;font-weight:1000
+}
+.progress{
+ height:9px;background:#d8e5e2;border-radius:20px;
+ overflow:hidden;margin-bottom:14px
+}
+.progress i{
+ display:block;height:100%;width:0;
+ background:#f4c542;transition:.3s
+}
+.subject{
+ display:inline-block;background:#e5f2ef;
+ color:#123f3d;padding:5px 11px;
+ border-radius:20px;font-weight:900;font-size:13px
+}
+.question{
+ font-size:18px;font-weight:900;
+ line-height:1.6;margin:15px 0
+}
+.figure{
+ background:#f8fbfa;border:2px solid #dbe8e5;
+ border-radius:14px;text-align:center;
+ padding:15px;margin-bottom:15px
+}
+.figure svg{max-width:380px;width:100%;height:auto}
+.options{
+ display:grid;grid-template-columns:1fr 1fr;gap:11px
+}
+.option{
+ padding:14px;background:white;
+ border:2px solid #dce7e5;border-radius:13px;
+ font-weight:800;cursor:pointer
+}
+.option:hover{border-color:#f4c542}
+.option.selected{
+ background:#f4c542;border-color:#123f3d
+}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{
+ flex:1;border:0;border-radius:12px;
+ padding:12px;font-weight:900;cursor:pointer;
+ font-family:"Shruti","Noto Sans Gujarati",sans-serif
+}
+.prev{background:#123f3d;color:white}
+.next{background:#f4c542;color:#123f3d}
+.score{
+ font-size:52px;font-weight:1000;text-align:center
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:8px;margin:15px 0
+}
+.stats div{
+ background:#f2f8f6;border-radius:12px;
+ padding:12px;text-align:center
+}
+.stats b{display:block;font-size:21px}
+.review{margin-top:20px}
+.reviewItem{
+ background:#fafdfc;border-left:5px solid #f4c542;
+ padding:14px;margin:10px 0;border-radius:10px;
+ line-height:1.6
+}
+.reviewItem.wrong{border-left-color:#df5757}
+.reviewItem.correct{border-left-color:#35a56a}
+footer{text-align:center;padding:20px;color:#667572;font-size:13px}
+
+@media(max-width:650px){
+ .options{grid-template-columns:1fr}
+ .info,.stats{grid-template-columns:1fr 1fr}
+ .tabs{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+ <div class="logo">PV</div>
+ <div class="brand">
+  <b>PRISM VAULT</b>
+  <small>CCE ૨૦૨૬ સ્પેશિયલ • હાઈ લેવલ મોક ટેસ્ટ</small>
+ </div>
+ <div class="badge">૧૦૦ પ્રશ્નો</div>
+</header>
+
+<!-- WELCOME -->
+<section id="welcome" class="card">
+ <div class="hero">
+  <h1>GSSSB CCE Group-A & B મોક ટેસ્ટ 🎯</h1>
+  <h2>ઉચ્ચ ગુણવત્તાવાળા પ્રશ્નો • વિઝ્યુઅલ આકૃતિઓ સાથે</h2>
+  <p>રીઝનિંગ (૪૦) | ગણિત (૩૦) | અંગ્રેજી (૧૫) | ગુજરાતી (૧૫)</p>
+ </div>
+
+ <div style="text-align:center">
+  <p><b>ટેસ્ટ શરૂ કરવા તમારું નામ દર્જ કરો</b></p>
+  <input id="name" placeholder="તમારું નામ લખો">
+  <br><br>
+  <button class="btn" onclick="begin()">મોક ટેસ્ટ શરૂ કરો →</button>
+ </div>
+</section>
+
+<!-- START -->
+<section id="start" class="card hidden">
+ <div class="hero">
+  <h1 id="hello"></h1>
+  <p>CCE એડવાન્સ્ડ કમ્બાઈન્ડ પેટર્ન પરીક્ષા</p>
+ </div>
+
+ <div class="info">
+  <div><b>૧૦૦</b><small>કુલ પ્રશ્નો</small></div>
+  <div><b>૬૦</b><small>મિનિટ</small></div>
+  <div><b>+૧ / −૦.૨૫</b><small>માર્કિંગ</small></div>
+ </div>
+
+ <button class="btn" onclick="startTest()">ટેસ્ટ શરૂ કરો 🚀</button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+
+ <div class="tabs">
+  <button class="tab active" onclick="jumpTab(0)">રીઝનિંગ<br>૪૦ Q</button>
+  <button class="tab" onclick="jumpTab(40)">ગણિત<br>૩૦ Q</button>
+  <button class="tab" onclick="jumpTab(70)">અંગ્રેજી<br>૧૫ Q</button>
+  <button class="tab" onclick="jumpTab(85)">ગુજરાતી<br>૧૫ Q</button>
+ </div>
+
+ <div class="top">
+  <b id="qno">પ્રશ્ન ૧ / ૧૦૦</b>
+  <div class="timer" id="timer">૬૦:૦૦</div>
+ </div>
+
+ <div class="progress"><i id="bar"></i></div>
+
+ <div class="card">
+  <span class="subject" id="subject"></span>
+  <div class="question" id="question"></div>
+  <div class="figure hidden" id="figure"></div>
+  <div class="options" id="options"></div>
+
+  <div class="nav">
+   <button class="prev" onclick="previous()">પાછળ</button>
+   <button class="next" onclick="next()" id="next">આગળ</button>
+  </div>
+ </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="card hidden">
+ <div class="hero">
+  <h1>🎯 ટેસ્ટ પરિણામ</h1>
+  <p id="candidate"></p>
+ </div>
+
+ <div class="score" id="score">૦ / ૧૦૦</div>
+ <div id="percentage" style="text-align:center;font-weight:900"></div>
+
+ <div class="stats">
+  <div><b id="correct">૦</b><small>સાચા</small></div>
+  <div><b id="wrong">૦</b><small>ખોટા</small></div>
+  <div><b id="unanswered">૦</b><small>અણઉકેલ</small></div>
+  <div><b id="marks">૦</b><small>કુલ ગુણ</small></div>
+ </div>
+
+ <button class="btn" onclick="location.reload()">ફરીથી ટેસ્ટ આપો 🔄</button>
+
+ <div class="review" id="review"></div>
+</section>
+
+<footer>© PRISM VAULT • CCE એડવાન્સ્ડ ટેસ્ટ સિરીઝ</footer>
+</div>
+
+<script>
+
+/* =========================
+   SVG VISUAL FIGURES
+========================= */
+
+function triangleComplexFig(){
+ return `<svg viewBox="0 0 300 180">
+ <polygon points="150,15 30,165 270,165" fill="#e7f2ef" stroke="#123f3d" stroke-width="3"/>
+ <line x1="150" y1="15" x2="150" y2="165" stroke="#f4c542" stroke-width="3"/>
+ <line x1="30" y1="165" x2="210" y2="90" stroke="#123f3d" stroke-width="3"/>
+ <line x1="270" y1="165" x2="90" y2="90" stroke="#123f3d" stroke-width="3"/>
+ <line x1="90" y1="90" x2="210" y2="90" stroke="#f4c542" stroke-width="2" stroke-dasharray="4"/>
+ <text x="145" y="110" font-weight="bold" fill="#123f3d">?</text>
+ </svg>`;
+}
+
+function venn3Fig(){
+ return `<svg viewBox="0 0 300 200">
+ <circle cx="110" cy="90" r="60" fill="#f4c54233" stroke="#123f3d" stroke-width="3"/>
+ <circle cx="190" cy="90" r="60" fill="#123f3d22" stroke="#123f3d" stroke-width="3"/>
+ <circle cx="150" cy="140" r="60" fill="#17645e33" stroke="#123f3d" stroke-width="3"/>
+ <text x="80" y="80" font-weight="bold">ક્રિકેટ (૪૫)</text>
+ <text x="180" y="80" font-weight="bold">ફૂટબોલ (૩૫)</text>
+ <text x="130" y="180" font-weight="bold">ટેનિસ (૩૦)</text>
+ <text x="142" y="110" font-weight="bold" fill="#df5757">૧૨</text>
+ <text x="115" y="100" font-weight="bold">૮</text>
+ <text x="165" y="100" font-weight="bold">૫</text>
+ <text x="142" y="135" font-weight="bold">૭</text>
+ </svg>`;
+}
+
+function matrixPatternFig(){
+ return `<svg viewBox="0 0 240 240">
+ <rect x="10" y="10" width="220" height="220" fill="#f8fbfa" stroke="#123f3d" stroke-width="3"/>
+ <line x1="83" y1="10" x2="83" y2="230" stroke="#123f3d" stroke-width="2"/>
+ <line x1="156" y1="10" x2="156" y2="230" stroke="#123f3d" stroke-width="2"/>
+ <line x1="10" y1="83" x2="230" y2="83" stroke="#123f3d" stroke-width="2"/>
+ <line x1="10" y1="156" x2="230" y2="156" stroke="#123f3d" stroke-width="2"/>
+ <text x="40" y="55" font-size="22" font-weight="bold">8</text>
+ <text x="110" y="55" font-size="22" font-weight="bold">13</text>
+ <text x="180" y="55" font-size="22" font-weight="bold">21</text>
+ <text x="40" y="125" font-size="22" font-weight="bold">12</text>
+ <text x="110" y="125" font-size="22" font-weight="bold">19</text>
+ <text x="180" y="125" font-size="22" font-weight="bold">31</text>
+ <text x="40" y="195" font-size="22" font-weight="bold">17</text>
+ <text x="110" y="195" font-size="22" font-weight="bold">27</text>
+ <text x="180" y="195" font-size="26" font-weight="bold" fill="#df5757">?</text>
+ </svg>`;
+}
+
+function cube3dFig(){
+ return `<svg viewBox="0 0 260 180">
+ <polygon points="50,60 110,20 170,60 110,100" fill="#e5f2ef" stroke="#123f3d" stroke-width="3"/>
+ <polygon points="50,60 110,100 110,170 50,130" fill="#f4c542" stroke="#123f3d" stroke-width="3"/>
+ <polygon points="110,100 170,60 170,130 110,170" fill="#d9eae6" stroke="#123f3d" stroke-width="3"/>
+ <text x="105" y="65" font-size="20" font-weight="bold">A</text>
+ <text x="75" y="120" font-size="20" font-weight="bold">B</text>
+ <text x="135" y="120" font-size="20" font-weight="bold">C</text>
+ </svg>`;
+}
+
+function pieChartFig(){
+ return `<svg viewBox="0 0 320 200">
+ <circle cx="100" cy="100" r="80" fill="#f4c542"/>
+ <path d="M 100 100 L 100 20 A 80 80 0 0 1 180 100 Z" fill="#123f3d"/>
+ <path d="M 100 100 L 180 100 A 80 80 0 0 1 100 180 Z" fill="#17645e"/>
+ <path d="M 100 100 L 100 180 A 80 80 0 0 1 20 100 Z" fill="#35a56a"/>
+ <rect x="200" y="30" width="15" height="15" fill="#123f3d"/><text x="222" y="43" font-size="13">ગણિત (૨૫%)</text>
+ <rect x="200" y="60" width="15" height="15" fill="#17645e"/><text x="222" y="73" font-size="13">રીઝનિંગ (૨૫%)</text>
+ <rect x="200" y="90" width="15" height="15" fill="#35a56a"/><text x="222" y="103" font-size="13">અંગ્રેજી (૨૫%)</text>
+ <rect x="200" y="120" width="15" height="15" fill="#f4c542"/><text x="222" y="133" font-size="13">ગુજરાતી (૨૫%)</text>
+ </svg>`;
+}
+
+function barChartFig(){
+ return `<svg viewBox="0 0 320 200">
+ <line x1="40" y1="20" x2="40" y2="160" stroke="#123f3d" stroke-width="2"/>
+ <line x1="40" y1="160" x2="300" y2="160" stroke="#123f3d" stroke-width="2"/>
+ <rect x="60" y="60" width="35" height="100" fill="#123f3d"/>
+ <rect x="120" y="40" width="35" height="120" fill="#17645e"/>
+ <rect x="180" y="90" width="35" height="70" fill="#f4c542"/>
+ <rect x="240" y="30" width="35" height="130" fill="#35a56a"/>
+ <text x="65" y="180" font-size="12">2021</text>
+ <text x="125" y="180" font-size="12">2022</text>
+ <text x="185" y="180" font-size="12">2023</text>
+ <text x="245" y="180" font-size="12">2024</text>
+ <text x="68" y="52" font-size="11" font-weight="bold">100</text>
+ <text x="128" y="32" font-size="11" font-weight="bold">120</text>
+ <text x="188" y="82" font-size="11" font-weight="bold">70</text>
+ <text x="248" y="22" font-size="11" font-weight="bold">130</text>
+ </svg>`;
+}
+
+/* =========================
+   QUESTIONS ARRAY (100 TOTAL)
+========================= */
+
+const Q=[];
+
+/* ---------- REASONING 1-40 ---------- */
+
+const reasoning=[
+["Problems on Ages","A અને B ની વર્તમાન ઉંમરનો ગુણોત્તર 7:9 છે. 12 વર્ષ પહેલાં તેમની ઉંમરનો ગુણોત્તર 3:5 હતો. તો A અને B ની વર્તમાન ઉંમરનો સરવાળો કેટલો થાય?",["48 વર્ષ","64 વર્ષ","80 વર્ષ","96 વર્ષ"],2,"80 વર્ષ"],
+["Problems on Ages","પિતા અને પુત્રની વર્તમાન ઉંમરનો ગુણોત્તર 5:2 છે. 4 વર્ષ પછી તેમની ઉંમરનો ગુણાકાર 1200 થશે. પુત્રની વર્તમાન ઉંમર શોધો.",["12 વર્ષ","16 વર્ષ","20 વર્ષ","24 વર્ષ"],1,"16 વર્ષ"],
+["Problems on Ages","માતા, પિતા અને પુત્રીની સરેરાશ ઉંમર 28 વર્ષ છે. જો પિતા માતા કરતાં 4 વર્ષ મોટા હોય અને પુત્રીની ઉંમર પિતા કરતાં 1/3 હોય, તો માતાની ઉંમર કેટલી?",["32 વર્ષ","36 વર્ષ","40 વર્ષ","44 વર્ષ"],1,"36 વર્ષ"],
+["Problems on Ages","A ની 6 વર્ષ પહેલાની ઉંમર અને B ની 4 વર્ષ પછીની ઉંમરનો ગુણોત્તર 1:1 છે. જો વર્તમાનમાં A એ B કરતાં કેટલા વર્ષ મોટો છે?",["6 વર્ષ","8 વર્ષ","10 વર્ષ","12 વર્ષ"],3,"10 વર્ષ"],
+["Problems on Ages","4 વર્ષ પહેલાં A, B અને C ની સરેરાશ ઉંમર 25 વર્ષ હતી. 5 વર્ષ પહેલાં B અને C ની સરેરાશ ઉંમર 20 વર્ષ હતી. A ની વર્તમાન ઉંમર કેટલી?",["36 વર્ષ","39 વર્ષ","42 વર્ષ","45 વર્ષ"],1,"39 વર્ષ"],
+
+["Venn Diagram","આપેલ વેન આકૃતિમાં ત્રણેય રમતો (ક્રિકેટ, ફૂટબોલ અને ટેનિસ) રમતા હોય તેવા કુલ કેટલા ખેલાડીઓ છે?",["૮","૧૨","૫","૭"],1,"૧૨",venn3Fig()],
+["Venn Diagram","માત્ર એક જ રમત રમતા હોય તેવા કુલ ખેલાડીઓની સંખ્યા કેટલી થશે?",["૬૫","૭૦","૭૫","૮૦"],1,"૭૦",venn3Fig()],
+["Venn Diagram","એક પરીક્ષામાં 65% ઉમેદવારો ગણિતમાં, 55% રીઝનિંગમાં પાસ થયા અને 15% બંનેમાં નપાસ થયા. જો બંને વિષયમાં 350 ઉમેદવારો પાસ થયા હોય, તો એકંદરે કુલ ઉમેદવારો કેટલા?",["800","1000","1200","1500"],1,"1000"],
+["Venn Diagram","100 લોકોના જૂથમાં, 60 લોકો ચા પીવે છે, 40 કોફી અને 25 બંને પીવે છે. ચા કે કોફી એકપણ ન પીનારા લોકો કેટલા ટકા છે?",["15%","20%","25%","30%"],2,"25%"],
+["Venn Diagram","કોઈ શાળામાં 120 વિદ્યાર્થીઓ છે. 70 હોકી, 60 ફૂટબોલ અને 45 બંને રમે છે. હોકી અથવા ફૂટબોલમાંથી કંઈપણ ન રમતા વિદ્યાર્થીઓ કેટલા?",["25","35","45","55"],1,"35"],
+
+["Visual reasoning","આપેલ જટિલ ત્રિકોણ આકૃતિમાં કુલ ત્રિકોણની સંખ્યા ગણો.",["12","16","20","24"],1,"16",triangleComplexFig()],
+["Visual reasoning","આપેલ 3x3 મેટ્રિક્સ પેટર્નમાં પ્રશ્નાર્થ ચિહ્ન (?) ની જગ્યાએ કઈ સંખ્યા આવશે?",["42","44","48","50"],1,"44",matrixPatternFig()],
+["Visual reasoning","આપેલ 3D ઘન (Cube) ના A ની વિરુદ્ધ બાજુએ કયો અક્ષર હશે જો સંભવિત પાસાની સ્થિતિ A, B, C આપેલ છે?",["D","E","F","કહી શકાય નહીં"],3,"કહી શકાય નહીં",cube3dFig()],
+["Visual reasoning","એક ચોરસ કાગળને અડધો વાળીને ખૂણામાંથી કાપ્યા પછી ખોલતા તેમાં કુલ કેટલા છિદ્રો દેખાશે?",["2","4","8","12"],1,"4"],
+["Visual reasoning","ઘડિયાળમાં 4:20 વાગ્યે કલાક કાંટા અને મિનિટ કાંટા વચ્ચે કેટલા અંશ ($^\circ$) નો ખૂણો બનશે?",["0°","10°","15°","20°"],1,"10°"],
+
+["Blood relation","A એ B નો ભાઈ છે. C એ A ના પિતા છે. D એ E નો ભાઈ છે. E એ B ની પુત્રી છે. તો D ના દાદા/નાના કોણ થાય?",["A","B","C","E"],2,"C"],
+["Blood relation","એક સ્ત્રી તરફ ઈશારો કરીને રામે કહ્યું, 'તેણીના પતિના પિતા મારી માતાના એકમાત્ર જમાઈ છે.' તો તે સ્ત્રી રામ સાથે કેવી રીતે સંબંધિત છે?",["બહેન","માતા","પુત્રી","ફોઈ"],2,"પુત્રી"],
+["Blood relation","'P + Q' એટલે P એ Q નો ભાઈ છે; 'P − Q' એટલે P એ Q ની માતા છે; 'P × Q' એટલે P એ Q ની બહેન છે. તો 'A + B − C × D' માં A નો D સાથે શો સંબંધ છે?",["મામા","કાકા","ભાઈ","દાદા"],0,"મામા"],
+["Blood relation","A, B ની માતા છે પરંતુ B, A નો પુત્ર નથી. B અને A વચ્ચે શો સંબંધ થાય?",["પુત્રી અને માતા","માતા અને પુત્ર","બહેન અને માતા","કોઈ નહીં"],0,"પુત્રી અને માતા"],
+["Blood relation","X અને Y ભાઈઓ છે. R એ Y નો પિતા છે. S એ T નો ભાઈ છે અને X નો મામા છે. T નો R સાથે શો સંબંધ છે?",["પત્ની","બહેન","પુત્રી","ભાભી"],0,"પત્ની"],
+
+["Arithmetic reasoning","એક બસમાં અમુક મુસાફરો હતા. પ્રથમ સ્ટોપ પર અડધા ઉતરી ગયા અને 12 નવા चढ્યા. બીજા સ્ટોપ પર બાકીનામાંથી અડધા ઉતરી ગયા અને 8 નવા चढ્યા. જો હવે 25 મુસાફરો હોય, તો શરૂઆતમાં કેટલા મુસાફરો હતા?",["32","40","44","52"],2,"44"],
+["Arithmetic reasoning","એક ફાર્મમાં અમુક મરઘીઓ અને બકરાઓ છે. જો માથા ગણવામાં આવે તો 50 થાય છે અને પગ ગણવામાં આવે તો 140 થાય છે. તો મરઘીઓની સંખ્યા કેટલી?",["20","25","30","35"],2,"30"],
+["Arithmetic reasoning","બંદૂકમાંથી દર 6 સેકન્ડે એક ગોળી છૂટે છે. 1 કલાકમાં કુલ કેટલી ગોળીઓ છૂટશે?",["600","601","602","599"],1,"601"],
+["Arithmetic reasoning","એક વાંદરો 30 મીટર ઊંચા થાંભલા પર એક મિનિટમાં 3 મીટર ચડે છે અને બીજી મિનિટમાં 1 મીટર લપસે છે. થાંભલાની ટોચ પર પહોંચતા તેને કેટલો સમય લાગશે?",["27 મિનિટ","28 મિનિટ","29 મિનિટ","30 મિનિટ"],1,"28 મિનિટ"],
+["Arithmetic reasoning","A અને B એકસાથે ₹2100 કમાય છે. જો A ના ખર્ચના 80% એ B ના ખર્ચના 70% જેટલા હોય અને તેમની બચત સમાન હોય, તો A ની આવક કેટલી?",["₹900","₹980","₹1000","₹1120"],1,"₹980"],
+
+["Data interpretation","આપેલ પાય-ચાર્ટ પરથી ગણિત અને રીઝનિંગનું કુલ પ્રતિનિધિત્વ કેટલા અંશ ($^\circ$) ખૂણો દર્શાવે છે?",["90°","120°","180°","240°"],2,"180°",pieChartFig()],
+["Data interpretation","આપેલ બાર-ચાર્ટમાં 2021 થી 2024 સુધીમાં ઉત્પાદનમાં થયેલ ટકાવારી વધારો કેટલો છે?",["20%","30%","40%","50%"],1,"30%",barChartFig()],
+["Data interpretation","આપેલ સ્તંભ આલેખ (Bar Graph) મુજબ 4 વર્ષનું સરેરાશ ઉત્પાદન કેટલું થાય?",["95","105","110","115"],1,"105",barChartFig()],
+["Data interpretation","2023 ના સરખામણીએ 2024 માં ઉત્પાદનમાં કેટલા ટકાનો વધારો નોંધાયો?",["65.7%","75.8%","85.7%","92.5%"],2,"85.7%",barChartFig()],
+["Data interpretation","સૌથી વધુ ઉત્પાદન વર્ષ અને સૌથી ઓછા ઉત્પાદન વર્ષ વચ્ચેનો તફાવત કેટલો છે?",["40","50","60","70"],2,"60",barChartFig()],
+
+["Data sufficiency","પ્રશ્ન: X ની વર્તમાન ઉંમર કેટલી? વિધાન I: X, Y કરતાં 5 વર્ષ નાનો છે. વિધાન II: Y અને Z ની ઉંમરનો ગુણોત્તર 3:4 છે.",["માત્ર વિધાન I પર્યાપ્ત છે","માત્ર વિધાન II પર્યાપ્ત છે","બંને વિધાનો ભેગા મળીને પણ પર્યાપ્ત નથી","બંને જરૂરી છે"],2,"બંને વિધાનો ભેગા મળીને પણ પર્યાપ્ત નથી"],
+["Data sufficiency","પ્રશ્ન: શું n એ એકી સંખ્યા છે? વિધાન I: (n + 1) એ બેકી સંખ્યા છે. વિધાન II: n² એ એકી સંખ્યા છે.",["માત્ર I પર્યાપ્ત","માત્ર II પર્યાપ્ત","I અથવા II બંનેમાંથી ગમે તે એક પર્યાપ્ત","બંને ભેગા જરૂરી"],2,"I અથવા II બંનેમાંથી ગમે તે એક પર્યાપ્ત"],
+["Data sufficiency","પ્રશ્ન: લંબચોરસની પરિમિતિ શોધો. વિધાન I: ક્ષેત્રફળ 48 ચો.મી. વિધાન II: કર્ણની લંબાઈ 10 મીટર.",["માત્ર I","માત્ર II","બંને સાથે જરૂરી છે","એકપણ પર્યાપ્ત નથી"],2,"બંને સાથે જરૂરી છે"],
+["Data sufficiency","પ્રશ્ન: A અને B માંથી કોની ઝડપ વધારે છે? વિધાન I: A 2 કલાકમાં 100 કિમી કાપે છે. વિધાન II: B 3 કલાકમાં 120 કિમી કાપે છે.",["માત્ર I","માત્ર II","બંને સાથે જરૂરી છે","I અથવા II"],2,"બંને સાથે જરૂરી છે"],
+["Data sufficiency","પ્રશ્ન: શું P ધન પૂર્ણાંક છે? વિધાન I: P > −2. વિધાન II: P² = 16.",["માત્ર I","માત્ર II","બંને સાથે પણ પર્યાપ્ત નથી","બંને જરૂરી"],2,"બંને સાથે પણ પર્યાપ્ત નથી"],
+
+["Visual reasoning","આપેલ ચતુષ્કોણ ગ્રીડની પેટર્નમાં કુલ કેટલા ચોરસ બને છે?",["10","12","14","16"],2,"14",matrixPatternFig()],
+["Visual reasoning","1 થી 6 અંક ધરાવતા પાસામાં જો 3 ની સામે 4 હોય અને 1 ની સામે 2 હોય, તો 5 ની વિરુદ્ધ બાજુએ કયો અંક આવે?",["1","2","6","કહી શકાય નહીં"],2,"6"],
+["Arithmetic reasoning","દરજી પાસે 16 મીટર કાપડ છે. તે દર મિનિટે 2 મીટરના ટુકડા કાપે છે. કાપડના 8 સમાન ટુકડા કરવા તેને કેટલો સમય લાગશે?",["6 મિનિટ","7 મિનિટ","8 મિનિટ","4 મિનિટ"],1,"7 મિનિટ"],
+["Problems on Ages","એક પિતાની ઉંમર તેમના બે પુત્રોની ઉંમરના સરવાળા કરતાં બમણી છે. 20 વર્ષ પછી પિતાની ઉંમર બે પુત્રોની ઉંમરના સરવાળા જેટલી થશે. પિતાની વર્તમાન ઉંમર કેટલી?",["30 વર્ષ","40 વર્ષ","50 વર્ષ","60 વર્ષ"],1,"40 વર્ષ"],
+["Venn Diagram","એક વર્ગમાં 50 વિદ્યાર્થીઓમાંથી 30 ગણિત લે છે, 25 ફિઝિક્સ લે છે અને 10 બંનેમાંથી એકપણ લેતા નથી. બંને વિષય લેનાર વિદ્યાર્થીઓ કેટલા?",["15","20","25","30"],0,"15"]
+];
+
+reasoning.forEach(x=>Q.push({
+ part:"રીઝનિંગ",topic:x[0],q:x[1],opts:x[2],
+ correct:x[3],exp:x[4],fig:x[5]||""
+}));
+
+/* ---------- QUANT 41-70 ---------- */
+
+const quant=[
+["Number Systems","શ્રેણી $2^{80}$ ને 5 વડે ભાગતાં શેષ કેટલી વધશે?",["1","2","3","4"],0,"1"],
+["Number Systems","પ્રથમ 50 પ્રાકૃતિક સંખ્યાઓનો ગુણાકાર કરવામાં આવે તો તેના અંતમાં કેટલા શૂન્યો આવશે?",["10","12","14","16"],1,"12"],
+["Number Systems","બે સંખ્યાઓનો ગુરુત્તમ સામાન્ય અવયવ (HCF) 12 છે અને તેમનો લઘુત્તમ સામાન્ય અવયવી (LCM) 240 છે. જો એક સંખ્યા 48 હોય, તો બીજી સંખ્યા શોધો.",["50","60","72","80"],1,"60"],
+[" Simplification and Algebra","સાદુરૂપ આપો: $\\frac{(0.87)^3 + (0.13)^3}{(0.87)^2 - 0.87 \\times 0.13 + (0.13)^2}$",["0.74","1.00","0.87","1.13"],1,"1.00"],
+[" Simplification and Algebra","જો $x + \\frac{1}{x} = 5$ હોય, તો $x^3 + \\frac{1}{x^3}$ ની કિંમત શોધો:",["110","115","120","125"],0,"110"],
+[" Simplification and Algebra","ઉકેલો: $\\sqrt{12 + \\sqrt{12 + \\sqrt{12 + \\dots \\infty}}}$",["3","4","6","12"],1,"4"],
+
+["Progression","સમાંતર શ્રેણી 5, 11, 17,... ના પ્રથમ 20 પદોનો સરવાળો કેટલો થશે?",["1220","1240","1260","1280"],1,"1240"],
+["Progression","ગુણોત્તર શ્રેણી 3, 6, 12, 24,... નું 8 મું પદ શોધો:",["192","384","512","768"],1,"384"],
+
+["Average","10 શિક્ષકોની સરેરાશ ઉંમર 40 વર્ષ છે. 55 વર્ષના એક શિક્ષક નિવૃત્ત થાય છે અને તેમની જગ્યાએ નવા શિક્ષક આવતા સરેરાશ ઉંમર 2 વર્ષ ઘટે છે. નવા શિક્ષકની ઉંમર કેટલી?",["25 વર્ષ","35 વર્ષ","30 વર્ષ","40 વર્ષ"],1,"35 વર્ષ"],
+["Average","ક્રમિક 7 એકી સંખ્યાઓની સરેરાશ 35 છે. તેમાં સૌથી મોટી સંખ્યા કઈ હશે?",["39","41","43","45"],1,"41"],
+
+["Percentage","એક પરીક્ષામાં ઉત્તીર્ણ થવા 40% ગુણ જરૂરી છે. એક વિદ્યાર્થી 175 ગુણ મેળવે છે અને 25 ગુણથી નપાસ થાય છે. પરીક્ષાના કુલ મહત્તમ ગુણ કેટલા?",["400","500","600","450"],1,"500"],
+["Percentage","જો A ની આવક B ની આવક કરતાં 25% વધુ હોય, તો B ની આવક A ની આવક કરતાં કેટલા ટકા ઓછી કહેવાય?",["20%","25%","33.33%","15%"],0,"20%"],
+["Percentage","એક શહેરની વસ્તી 80,000 છે. દર વર્ષે તેમાં 10% નો વધારો થાય છે. 2 વર્ષ પછી શહેરની વસ્તી કેટલી થશે?",["96,000","96,800","98,000","1,00,000"],1,"96,800"],
+
+["Profit-Loss","વેપારી એક વસ્તુ તેની મૂળ કિંમત કરતાં 20% વધુ કિંમત અંકિત કરે છે અને ગ્રાહકને 10% વળતર આપે છે. તો વેપારીને કેટલા ટકા નફો થાય?",["8%","10%","12%","15%"],0,"8%"],
+["Profit-Loss","12 પેન ખરીદવાની કિંમત એ 10 પેન વેચવાની કિંમત જેટલી છે. તો નફાની ટકાવારી શોધો:",["15%","20%","25%","30%"],1,"20%"],
+["Profit-Loss","એક ટીવી ₹18,000 માં વેચતા 10% ખોટ જાય છે. 10% નફો મેળવવા માટે તેને કેટલામાં વેચવું જોઈએ?",["₹20,000","₹22,000","₹24,000","₹21,000"],1,"₹22,000"],
+
+["Ratio and Proportion","₹3700 ને A, B અને C વચ્ચે એવી રીતે વહેંચો કે $2A = 3B = 4C$ થાય. C નો હિસ્સો શોધો:",["₹800","₹900","₹1200","₹1600"],0,"₹800"],
+["Ratio and Proportion","બે સંખ્યાઓનો ગુણોત્તર 3:4 છે. જો બંનેમાંથી 6 ઘટાડવામાં આવે તો નવો ગુણોત્તર 2:3 થાય છે. તે સંખ્યાઓ શોધો:",["12, 16","18, 24","15, 20","21, 28"],1,"18, 24"],
+
+["Partnership","A, B અને C અનુક્રમે ₹20,000, ₹30,000 અને ₹40,000 રોકી ધંધો શરૂ કરે છે. વર્ષના અંતે ₹18,000 નફો થાય છે, તો B નો હિસ્સો કેટલો?",["₹4000","₹6000","₹8000","₹9000"],1,"₹6000"],
+["Partnership","A એ ₹10,000 મૂડીથી ધંધો શરૂ કર્યો. 4 મહિના પછી B ₹15,000 મૂડી સાથે જોડાયો. વર્ષના અંતે નફાની વહેંચણીનો ગુણોત્તર શું થશે?",["1:1","2:1","4:3","3:2"],0,"1:1"],
+
+["Time and Work","A એક કામ 15 દિવસમાં અને B તે જ કામ 30 દિવસમાં કરી શકે છે. બંને સાથે મળીને કામ શરૂ કરે છે પણ 3 દિવસ પછી A કામ છોડી દે છે. બાકીનું કામ B કેટલા દિવસમાં પૂરું કરશે?",["21 દિવસ","22 દિવસ","24 દિવસ","25 દિવસ"],0,"21 દિવસ"],
+["Time and Work","12 પુરુષો અથવા 18 સ્ત્રીઓ એક કામ 14 દિવસમાં પૂરું કરી શકે છે. તો 8 પુરુષો અને 16 સ્ત્રીઓ સાથે મળીને તે કામ કેટલા દિવસમાં પૂરું કરશે?",["8 દિવસ","9 દિવસ","10 દિવસ","12 દિવસ"],1,"9 દિવસ"],
+
+["Time Speed and Distance","200 મીટર લાંબી ટ્રેન 72 કિમી/કલાકની ઝડપે દોડે છે. તે 300 મીટર લાંબા પ્લેટફોર્મને કેટલા સેકન્ડમાં પસાર કરશે?",["20 સેકન્ડ","25 સેકન્ડ","30 સેકન્ડ","35 સેકન્ડ"],1,"25 સેકન્ડ"],
+["Time Speed and Distance","એક હોડી શાંત પાણીમાં 10 કિમી/કલાકની ઝડપે ચાલે છે. નદીના પ્રવાહની ઝડપ 2 કિમી/કલાક છે. પ્રવાહની અનુકૂળ દિશામાં 36 કિમી અંતર કાપતા કેટલો સમય લાગશે?",["2.5 કલાક","3 કલાક","3.5 કલાક","4 કલાક"],1,"3 કલાક"],
+
+["Work Wages and chain rule","જો 15 મજૂરો 8 કલાક કામ કરીને 18 દિવસમાં એક દીવાલ બનાવી શકે, તો 20 મજૂરો 9 કલાક કામ કરીને કેટલા દિવસમાં તે દીવાલ બનાવશે?",["12 દિવસ","14 દિવસ","15 દિવસ","16 દિવસ"],0,"12 દિવસ"],
+["Work Wages and chain rule","A અને B એક કામ ₹600 માં કરવાનું રાખે છે. A એકલો 6 દિવસમાં અને B એકલો 8 દિવસમાં કરી શકે છે. C ની મદદથી તેઓ 3 દિવસમાં કામ પૂરું કરે છે. C નો હિસ્સો શોધો:",["₹75","₹100","₹125","₹150"],0,"₹75"],
+
+["Number Systems","1 થી 100 સુધીની સંખ્યાઓમાં અંક 7 કેટલી વખત આવશે?",["19","20","21","18"],1,"20"],
+["Simplification and Algebra","સાદુરૂપ આપો: $100 - 3 \\times 20 + (50 \\div 5)$",["45","50","55","60"],1,"50"],
+["Average","ક્રમિક 5 બેકી સંખ્યાઓ A, B, C, D, E ની સરેરાશ 52 છે. B અને E નો ગુણાકાર કેટલો થશે?",["2700","2800","2912","3000"],2,"2912"],
+["Percentage","ચોખાના ભાવમાં 20% ઘટાડો થતાં ગ્રાહક ₹600 માં 5 કિગ્રા વધુ ચોખા ખરીદી શકે છે. ચોખાનો ઘટાડેલો પ્રતિ કિગ્રા ભાવ શોધો:",["₹20","₹24","₹30","₹36"],1,"₹24"]
+];
+
+quant.forEach(x=>Q.push({
+ part:"ગણિત (Quant)",topic:x[0],q:x[1],
+ opts:x[2],correct:x[3],exp:x[4]
+}));
+
+/* ---------- ENGLISH 71-85 ---------- */
+
+const english=[
+["Tenses & Voices","Identify the correct passive form: 'The police are investigating the robbery case.'",["The robbery case was investigated by police.","The robbery case is investigated by police.","The robbery case is being investigated by the police.","The robbery case has been investigated."],2,"The robbery case is being investigated by the police."],
+["Narration","Choose the correct indirect speech: 'He said to me, \"Where are you going for vacations?\"'",["He asked me where I was going for vacations.","He told me where are you going.","He inquired me where was I going.","He asked me where I am going."],0,"He asked me where I was going for vacations."],
+["Articles & Determiners","Fill in the blank with appropriate article: 'Copper is ___ useful metal.'",["a","an","the","no article"],0,"a"],
+["Parts of Speech","Identify the noun form of the adjective 'Honest':",["Honestly","Honesty","Honestness","Dishonest"],1,"Honesty"],
+["Prepositions","Fill in the blank: 'He has been living in Ahmedabad ___ 2018.'",["for","from","since","by"],2,"since"],
+["Phrasal Verbs","Choose the correct meaning of the phrasal verb 'Look into':",["To watch closely","To investigate","To ignore","To admire"],1,"To investigate"],
+["Transformation of Sentences","Transform into positive degree: 'Iron is more useful than any other metal.'",["No other metal is as useful as iron.","Iron is the most useful metal.","Iron is useful metal than others.","Very few metals are useful as iron."],0,"No other metal is as useful as iron."],
+["One Word Substitution","Choose one word for: 'A person who looks at the bright side of things'",["Pessimist","Optimist","Atheist","Altruist"],1,"Optimist"],
+["Synonyms / Antonyms","Find the Synonym of the word 'BENEVOLENT':",["Cruel","Kind","Greedy","Proud"],1,"Kind"],
+["Synonyms / Antonyms","Find the Antonym of the word 'TRANSPARENT':",["Clear","Opaque","Bright","Clean"],1,"Opaque"],
+["Jumbled Words","Rearrange into a meaningful sentence: 'hard / success / key / work / to / is / the'",["Hard work is key to the success","Hard work is the key to success","Key to success is hard work the","Work hard is the key to success"],1,"Hard work is the key to success"],
+["Translation","Translate into English: 'તેણે મને મદદ કરવાની ના પાડી.'",["He refused to help me.","He denied helping me.","He was not helping me.","He refused for my help."],0,"He refused to help me."],
+["Comprehension","Read statement: 'Despite facing heavy rain, the players continued the football match till the end.' What inference can be drawn?",["The players liked rain.","The players showed strong dedication to complete the match.","The referee cancelled the match.","Football cannot be played in rain."],1,"The players showed strong dedication to complete the match."],
+["Prepositions","Fill in the blank: 'The master distributed sweets ___ the five children.'",["between","among","in","with"],1,"among"],
+["Tenses & Voices","Fill in the blank: 'If you work hard, you ___ the competitive examination.'",["pass","passed","will pass","would pass"],2,"will pass"]
+];
+
+english.forEach(x=>Q.push({
+ part:"અંગ્રેજી વ્યાકરણ",topic:x[0],q:x[1],
+ opts:x[2],correct:x[3],exp:x[4]
+}));
+
+/* ---------- GUJARATI 86-100 ---------- */
+
+const gujarati=[
+["રૂઢિપ્રયોગો","'કાન ભરેલા હોવા' રૂઢિપ્રયોગનો સાચો અર્થ જણાવો:",["બહેરા હોવું","ભરમમાં હોવું","કોઈના વિરુદ્ધ કાનભંભેરણી થયેલી હોવી","કાનમાં દુખાવો હોવો"],2,"કોઈના વિરુદ્ધ કાનભંભેરણી થયેલી હોવી"],
+["કહેવતો","'દૂરથી ડુંગર રળિયાામણા' કહેવતનો અર્થ સમજાવો:",["ડુંગર સુંદર હોય છે","દૂરથી વસ્તુ સારી લાગે પણ નજીકથી વાસ્તવિકતા અલગ હોય","દૂર જવાથી સુખ મળે","પ્રકૃતિનું સૌંદર્ય"],1,"દૂરથી વસ્તુ સારી લાગે પણ નજીકથી વાસ્તવિકતા અલગ હોય"],
+["સમાસ","'પંચવટી' શબ્દમાં કયો સમાસ રહેલો છે?",["દ્વિગુ સમાસ","દ્વંદ્વ સમાસ","તત્પુરુષ સમાસ","મધ્યમપદલોપી સમાસ"],0,"દ્વિગુ સમાસ"],
+["સમાસ","'હસ્તકળા' શબ્દનો યોગ્ય વિગ્રહ કરી સમાસ ઓળખાવો:",["હસ્ત વડે કળા (તત્પુરુષ સમાસ)","હસ્ત અને કળા (દ્વંદ્વ)","હસ્ત માટે કળા (બહુવ્રીહિ)","હસ્ત જેવી કળા (કર્મધારય)"],0,"હસ્ત વડે કળા (તત્પુરુષ સમાસ)"],
+["સમાનાર્થી / વિરુદ્ધાર્થી","'અનિવાર્ય' શબ્દનો યોગ્ય વિરુદ્ધાર્થી શબ્દ કયો થાય?",["જરૂરી","મરજિયાત","આવશ્યક","નિવાર્ય"],1,"મરજિયાત"],
+["સમાનાર્થી / વિરુદ્ધાર્થી","'સુધા' શબ્દનો સાચો સમાનાર્થી શબ્દ પસંદ કરો:",["વિષ","અમૃત","જળ","અગ્નિ"],1,"અમૃત"],
+["શબ્દસમૂહ માટે એક શબ્દ","'જેની પત્ની મરી ગઈ છે તે પુરુષ' શબ્દસમૂહ માટે એક શબ્દ આપો:",["વિધવા","વિધુર","અનાથ","એકાંકી"],1,"વિધુર"],
+["વાક્ય પરિવર્તન","'શિક્ષકે વિદ્યાર્થીને પ્રશ્ન પૂછ્યો.' વાક્યનું કર્માણ પ્રયોગમાં રૂપાંતર કરો:",["શિક્ષક દ્વારા વિદ્યાર્થીને પ્રશ્ન પુછાયો.","શિક્ષકે પ્રશ્ન પૂછવાનું રાખ્યું.","વિદ્યાર્થી પ્રશ્ન પૂછે છે.","શિક્ષકથી પ્રશ્ન પૂછાશે."],0,"શિક્ષક દ્વારા વિદ્યાર્થીને પ્રશ્ન પુછાયો."],
+["સંધિ છોડો / જોડો","'સચ્ચિદાનંદ' શબ્દની સાચી સંધિ છોડો:",["સત + ચિત્ + આનંદ","સચ + ચિત્ + આનંદ","સચ્ચિ + દાનંદ","સત + ચિદાનંદ"],0,"સત + ચિત્ + આનંદ"],
+["જોડણી શુદ્ધિ","નીચેનામાંથી કયા શબ્દની જોડણી સંપૂર્ણ શુદ્ધ છે?",["શારીરીક","શારીરિક","શરીરિક","શારિરીક"],1,"શારીરિક"],
+["લેખન / ભાષા શુદ્ધિ","વ્યાકરણની દ્રષ્ટિએ શુદ્ધ વાક્ય પસંદ કરો:",["તેણે મને એક સુંદર પુસ્તક આપ્યું.","તેણે મન્ને એક સુંદર પુસ્તકો આપ્યા.","તે મને એક સુંદર પુસ્તક આપ્યો.","તેણે મને સુંદર એક પુસ્તકો આપ્યા."],0,"તેણે મને એક સુંદર પુસ્તક આપ્યું."],
+["અર્થગ્રહણ / ગદ્યસમીક્ષા","'પરિશ્રમ એ જ સફળતાની ચાવી છે.' આ વિધાનનો મુખ્ય ભાવાર્થ શું છે?",["નસીબ સૌથી મહત્વનું છે","સતત મહેનત કરવાથી જ સિદ્ધિ પ્રાપ્ત થાય છે","માત્ર યોજનાઓ બનાવવી","સમયનો વ્યય રોકવો"],1,"સતત મહેનત કરવાથી જ સિદ્ધિ પ્રાપ્ત થાય છે"],
+["ગુજરાતી - અંગ્રેજી ભાષાંતર","'વિદ્યા વિનયથી શોભે છે.' નું સાચું અંગ્રેજી ભાષાંતર શું થાય?",["Knowledge shines with humility.","Education is power.","Humility is good.","Knowledge is supreme."],0,"Knowledge shines with humility."],
+["સંધિ છોડો / જોડો","'નિર્ભય' શબ્દની સાચી સંધિ નીચેનામાંથી કઈ છે?",["નિઃ + ભય","નિર + ભય","નિર્ભ + ય","નિ + ભય"],0,"નિઃ + ભય"],
+["કહેવતો","'ઝાઝા હાથ રળિયામણા' કહેવત શું દર્શાવે છે?",["મહેનત","સંપ અને સહકારનું મહત્વ","ઝડપી કામ","વધારે લોકો"],1,"સંપ અને સહકારનું મહત્વ"]
+];
+
+gujarati.forEach(x=>Q.push({
+ part:"ગુજરાતી ભાષા",topic:x[0],q:x[1],
+ opts:x[2],correct:x[3],exp:x[4]
+}));
+
+/* =========================
+   QUIZ ENGINE LOGIC
+========================= */
+
+let current=0;
+let answers=new Array(Q.length).fill(null);
+let username="";
+let seconds=3600;
+let timerID=null;
+
+const gujDigits=["૦","૧","૨","૩","૪","૫","૬","૭","૮","૯"];
+
+function guj(n){
+ return String(n).split("").map(x=>gujDigits[x]||x).join("");
+}
+
+function begin(){
+ username=document.getElementById("name").value.trim();
+ if(!username){
+  alert("કૃપા કરીને તમારું નામ લખો.");
+  return;
+ }
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("start").classList.remove("hidden");
+ document.getElementById("hello").innerText="સ્વાગત છે, "+username+" 👋";
+}
+
+function startTest(){
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ seconds=3600;
+ startTimer();
+ load();
+}
+
+function startTimer(){
+ clearInterval(timerID);
+ timerID=setInterval(()=>{
+  seconds--;
+  let m=Math.floor(seconds/60);
+  let s=seconds%60;
+  document.getElementById("timer").innerText=
+   guj(String(m).padStart(2,"0"))+":"+guj(String(s).padStart(2,"0"));
+
+  if(seconds<=0){
+   clearInterval(timerID);
+   finish();
+  }
+ },1000);
+}
+
+function load(){
+ let q=Q[current];
+ document.getElementById("qno").innerText=
+  "પ્રશ્ન "+guj(current+1)+" / "+guj(Q.length);
+
+ document.getElementById("subject").innerText=
+  q.part+" • "+q.topic;
+
+ document.getElementById("question").innerText=q.q;
+
+ let fig=document.getElementById("figure");
+ if(q.fig){
+  fig.classList.remove("hidden");
+  fig.innerHTML=q.fig;
+ }else{
+  fig.classList.add("hidden");
+  fig.innerHTML="";
+ }
+
+ let options=document.getElementById("options");
+ options.innerHTML="";
+
+ const optPrefix=["A", "B", "C", "D"];
+
+ q.opts.forEach((text,i)=>{
+  let d=document.createElement("div");
+  d.className="option"+(answers[current]===i?" selected":"");
+  d.innerText=optPrefix[i]+". "+text;
+
+  d.onclick=()=>{
+   answers[current]=i;
+   load();
+  };
+  options.appendChild(d);
+ });
+
+ document.getElementById("bar").style.width=((current+1)/Q.length*100)+"%";
+
+ document.querySelectorAll(".tab").forEach((x,i)=>{
+  x.classList.toggle(
+   "active",
+   current>= [0,40,70,85][i] &&
+   current<  [40,70,85,100][i]
+  );
+ });
+
+ document.getElementById("next").innerText=
+  current===Q.length-1?"ટેસ્ટ સબમિટ કરો":"આગળ";
+}
+
+function next(){
+ if(current<Q.length-1){
+  current++;
+  load();
+ }else{
+  if(confirm("શું તમે ટેસ્ટ સબમિટ કરવા માંગો છો?")){
+   finish();
+  }
+ }
+}
+
+function previous(){
+ if(current>0){
+  current--;
+  load();
+ }
+}
+
+function jumpTab(index){
+ current=index;
+ load();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================
+   RESULT EVALUATION
+========================= */
+
+function finish(){
+ clearInterval(timerID);
+ let correct=0,wrong=0,unanswered=0;
+
+ answers.forEach((a,i)=>{
+  if(a===null) unanswered++;
+  else if(a===Q[i].correct) correct++;
+  else wrong++;
+ });
+
+ let marks=correct-(wrong*0.25);
+
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("candidate").innerText="ઉમેદવાર: "+username;
+ document.getElementById("score").innerText=guj(correct)+" / "+guj(100);
+ document.getElementById("correct").innerText=guj(correct);
+ document.getElementById("wrong").innerText=guj(wrong);
+ document.getElementById("unanswered").innerText=guj(unanswered);
+ document.getElementById("marks").innerText=guj(marks.toFixed(2));
+ document.getElementById("percentage").innerText="અંતિમ ગુણ: "+guj(marks.toFixed(2))+" / "+guj(100);
+
+ let review=document.getElementById("review");
+ review.innerHTML="<h2>વિગતવાર સોલ્યુશન અને સમજૂતી</h2>";
+
+ Q.forEach((q,i)=>{
+  let a=answers[i];
+  let status=a===null?"unanswered":a===q.correct?"correct":"wrong";
+  let your=a===null?"અણઉકેલાયેલ":q.opts[a];
+  let right=q.opts[q.correct];
+
+  let div=document.createElement("div");
+  div.className="reviewItem "+status;
+
+  div.innerHTML=`
+   <b>પ્રશ્ન ${guj(i+1)}: ${q.q}</b>
+   <br>
+   <small>${q.part} • ${q.topic}</small>
+   ${q.fig?`<div class="figure">${q.fig}</div>`:""}
+   <br>
+   <b>તમારો જવાબ:</b> ${your}
+   <br>
+   <b>સાચો જવાબ:</b> ${right}
+   <br>
+   <b>સમજૂતી:</b> ${q.exp}
+  `;
+  review.appendChild(div);
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+</body>
+</html>
